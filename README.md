@@ -5,7 +5,7 @@ Semester I 2026/2027 · Group project website and demonstration materials
 ## Contents
 
 - `index.html` — responsive group e-Portfolio.
-- `assets/` — architecture and STRIDE reference images, Member 1 video, and supplied Flaw 1 server examples.
+- `assets/` — HealthTech architecture diagram and STRIDE matrix reference image. Member 1's video and original Flaw 1 server files are not included pending confirmation that all sample data is synthetic.
 - `examples/` — illustrative Member 4 vulnerable and secure patterns for Flaw 5 secrets and Flaw 6 API/CORS.
 - `docs/SAST-REPORT.md` — preliminary manual static source review with its scope and limitations.
 - `docs/MEMBER4-VIDEO-SCRIPT.md` — suggested presentation sequence and narration for Member 4 Flaw 5/6 recordings.
@@ -13,7 +13,7 @@ Semester I 2026/2027 · Group project website and demonstration materials
 
 ## Local preview
 
-Open `index.html` in a modern browser. Keep `assets/`, `examples/`, and `docs/` alongside it so the images, video, downloads, and report links work.
+Download the repository as a ZIP from GitHub and open `index.html` in a modern browser. Keep `assets/`, `examples/`, and `docs/` alongside it so the images, code examples, and report links work.
 
 ## Example code notes
 
@@ -21,7 +21,7 @@ The Flaw 5 and Flaw 6 examples are educational patterns, not a complete producti
 
 ## Publish for teammates
 
-Upload all files and folders to your group's repository. For GitHub Pages, choose **Settings → Pages → Deploy from a branch**, then select the default branch and `/ (root)`. Share the Pages URL once deployment completes. Do not publish real credentials, patient data, or private videos in a public repository.
+This repository is private. Add teammates as repository collaborators if they need access. GitHub Pages may require repository visibility/plan settings; confirm access before publishing. Do not publish real credentials, patient data, or unverified demo media.
 
 ## Before submission
 
