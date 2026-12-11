@@ -1,0 +1,53 @@
+{
+  "scanner": "CareShield lightweight static pattern scanner",
+  "version": "1.0.0",
+  "runtime": "v24.22.3",
+  "generated": "2026-12-11T11:26:29.944Z",
+  "scope": "JavaScript/MJS source under the project examples/ and assets/ directories",
+  "files_scanned": 18,
+  "rules": 6,
+  "results": [
+    {
+      "rule_id": "JS-HARDCODED-SECRET",
+      "severity": "medium",
+      "path": "examples/flaw5-vulnerable.js",
+      "line": 4,
+      "snippet": "password: \"DEMO_ONLY_NOT_A_REAL_PASSWORD\","
+    },
+    {
+      "rule_id": "JS-CORS-WILDCARD",
+      "severity": "medium",
+      "path": "examples/flaw6-vulnerable.js",
+      "line": 4,
+      "snippet": "app.use(cors({ origin: \"*\" }));"
+    },
+    {
+      "rule_id": "JS-HARDCODED-SECRET",
+      "severity": "medium",
+      "path": "examples/member4/flaw5-db-config-vulnerable.js",
+      "line": 4,
+      "snippet": "password: \"DEMO_ONLY_NOT_A_REAL_PASSWORD\","
+    },
+    {
+      "rule_id": "JS-CORS-WILDCARD",
+      "severity": "medium",
+      "path": "examples/member4/flaw6-vulnerable-server.js",
+      "line": 5,
+      "snippet": "app.use(cors({ origin: \"*\" }));"
+    },
+    {
+      "rule_id": "JS-HARDCODED-SECRET",
+      "severity": "medium",
+      "path": "assets/member2-vulnerable-server.js",
+      "line": 25,
+      "snippet": "secret: 'hardcoded_weak_secret',"
+    },
+    {
+      "rule_id": "JS-STACK-TRACE-RESPONSE",
+      "severity": "medium",
+      "path": "assets/member3-source/Member3_Source_Code/Flaw5_Stack_Trace_Leakage/Vulnerable/server.js",
+      "line": 45,
+      "snippet": "stack: err.stack"
+    }
+  ]
+}

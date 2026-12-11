@@ -1,0 +1,15 @@
+{
+  "name": "tttn3133-member4-local-demos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-only teaching demos for hardcoded secrets and API authentication/CORS.",
+  "scripts": {
+    "vulnerable-api": "node flaw6-vulnerable-server.js",
+    "secure-api": "node flaw6-secure-server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

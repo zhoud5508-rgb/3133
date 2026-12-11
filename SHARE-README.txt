@@ -1,9 +1,10 @@
-# Share the CareShield project website
+CareShield HealthTech
+TTTN3133 Secure Programming, Semester I 2026/2027
+Group: The A-team
 
-This repository is private. Add teammates as collaborators in GitHub if they need access.
+XIE YIRAN — A207337
+ZHAO XINYU — A214083
+DAI SHUMAN — A214536
+ZHOU QIANRUI — A214534
 
-To download a copy, open the repository and choose **Code → Download ZIP**. Extract the archive and open `index.html` in a modern browser. Keep the `assets/`, `examples/`, and `docs/` folders beside the HTML file.
-
-The architecture diagram, STRIDE reference image, Member 4 example code, project README, and preliminary static review are included. Member 1's demo video and original Flaw 1 server source files were withheld from this repository because the sample contains clinical-looking personal data whose synthetic status has not yet been confirmed.
-
-Before sharing or publishing, replace member name/matric placeholders and confirm no real credentials or patient information appear in source, screenshots, video, or commit history.
+Extract the package and open index.html in a modern browser. Keep the assets, docs, and examples folders beside it.

@@ -16,7 +16,6 @@ Record two short videos, about 2–3 minutes each. For each flaw, show the vulne
 ### Vulnerable example: `db-config-vulnerable.js`
 
 ```js
-// Demonstration only. Never use a credential stored in source code.
 module.exports = {
   host: "127.0.0.1",
   user: "demo_app",
@@ -60,12 +59,6 @@ module.exports = {
 >
 > If a real credential has already been committed, removing it from the current file is not enough. The team must revoke or rotate it and review where the old value may have been exposed.
 
-### 中文提示
-
-先指出源码中的密码字段，再切换到环境变量版本。演示缺少配置时只显示启动错误，绝不输入或展示真实密码。说明已提交过的凭据需要轮换，单纯删除文件内容不能清除 Git 历史记录。
-
----
-
 ## Video 2 — Flaw 6: Unauthenticated API and Broken CORS
 
 ### Vulnerable example: `flaw6-vulnerable-server.js`
@@ -78,7 +71,6 @@ const app = express();
 app.use(cors({ origin: "*" }));
 app.use(express.json({ limit: "32kb" }));
 
-// Deliberately vulnerable localhost demonstration: no identity or scope check.
 app.post("/api/v1/external/pharmacy", (req, res) => {
   const { patientId, medicationId, quantity } = req.body;
   return res.status(201).json({
@@ -109,7 +101,6 @@ const allowedOrigins = new Set(
 
 app.use(cors({
   origin(origin, callback) {
-    // Non-browser tools may omit Origin. CORS is not authentication.
     if (!origin || allowedOrigins.has(origin)) return callback(null, true);
     return callback(null, false);
   },
@@ -148,7 +139,6 @@ app.post("/api/v1/external/pharmacy", requirePharmacyToken, (req, res) => {
     return res.status(400).json({ error: "Invalid order data" });
   }
 
-  // Replace this synthetic response with the application's authorized service.
   return res.status(201).json({
     status: "accepted",
     demoOrder: { patientId, medicationId, quantity }
@@ -234,10 +224,6 @@ Remove-Item Env:JWT_SECRET, Env:JWT_ISSUER, Env:CORS_ALLOWED_ORIGINS, Env:DEMO_T
 >
 > CORS is not authentication. It controls which browser origins can read a response, but command-line tools and other servers can still send requests. The server must verify identity and permissions for every sensitive operation.
 
-### 中文提示
-
-先用虚构订单在本机调用漏洞接口，展示无 Token 仍返回成功。再展示安全版本：无 Token 返回 401；Token 有效且包含 `pharmacy:orders` scope 时才允许请求。分别比较允许和不允许的浏览器 Origin，并强调 CORS 不能代替服务端认证授权。
-
 ## Recording checklist
 
 - Show vulnerable and secure code, then demonstrate both observed outcomes.
@@ -245,4 +231,5 @@ Remove-Item Env:JWT_SECRET, Env:JWT_ISSUER, Env:CORS_ALLOWED_ORIGINS, Env:DEMO_T
 - Keep passwords, signing keys, and JWT values out of the screen recording and Git history.
 - State the observed HTTP status and response accurately; do not claim a behavior you did not test.
 - Explain that the secure snippets need review and integration with the group's real authorization and pharmacy service before production use.
+
 

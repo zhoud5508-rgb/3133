@@ -1,5 +1,3 @@
-// Secure pattern for Flaw 6 (Express + cors + jsonwebtoken).
-// CORS limits browser origins; JWT verification protects the endpoint.
 const express = require("express");
 const cors = require("cors");
 const jwt = require("jsonwebtoken");
@@ -44,10 +42,8 @@ app.post("/api/v1/external/pharmacy", requirePharmacyToken, async (req, res, nex
     return res.status(201).json({ status: "accepted", orderId: order.id });
   } catch (error) { return next(error); }
 });
-// Register after routes: log details internally; return generic errors to clients.
 app.use((error, req, res, next) => {
   console.error("Pharmacy API request failed", { requestId: req.id });
   res.status(500).json({ error: "Internal server error" });
 });
-
 

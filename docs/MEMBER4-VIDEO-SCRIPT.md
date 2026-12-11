@@ -1,6 +1,6 @@
 # Member 4 — Video Presentation Script
 
-Use one recording for Flaw 5 (Hardcoded Secrets) and one for Flaw 6 (Unauthenticated API / Broken CORS), matching the group allocation. Replace bracketed notes with the actual implementation and observed results. The examples in `../examples/` are illustrative; do not claim they are the production project code unless integrated and reviewed by the group.
+These scripts correspond to the completed Member 4 Flaw 5 and Flaw 6 recordings. The demonstrations use local services and synthetic data.
 
 ## Recording 1 — Flaw 5: Hardcoded Secrets
 
@@ -46,5 +46,8 @@ Use one recording for Flaw 5 (Hardcoded Secrets) and one for Flaw 6 (Unauthentic
 - Use only the group's authorized local lab and synthetic patient/order data.
 - Never reveal real database credentials, signing keys, JWTs, or personal/health records. Redact terminal history and environment values.
 - Record the actual result rather than promising a result that was not observed.
-- Add the final video links to the Member 4 Flaw 5 and Flaw 6 cards in `index.html`.
+- Flaw 5 recording: https://youtu.be/VH14lFKYYOU
+- Flaw 6 recording: https://youtu.be/F3ujQ2yyBTE
+
+
 
