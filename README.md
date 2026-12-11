@@ -6,9 +6,9 @@ Semester I 2026/2027 · Group project website and demonstration materials
 
 - `index.html` — responsive group e-Portfolio.
 - `assets/` — architecture and STRIDE reference images; Member 1–3 demo links, attack flow diagrams, Member 2 and Member 3 source packages and Member 3 report.
-- `examples/` — illustrative Member 4 vulnerable and secure patterns for Flaw 5 secrets and Flaw 6 API/CORS.
+- `examples/` — illustrative Member 4 vulnerable and secure patterns for Flaw 5 secrets and Flaw 6 API/CORS, including a separate downloadable code bundle.
 - `docs/SAST-REPORT.md` — preliminary manual static source review with its scope and limitations.
-- `docs/MEMBER4-VIDEO-SCRIPT.md` — suggested presentation sequence and narration for Member 4 Flaw 5/6 recordings.
+- `docs/MEMBER4-DEMO-GUIDE.md` — complete Member 4 code, recording steps, English narration, and Chinese cues.
 - `SHARE-README.txt` — quick sharing notes.
 
 ## Local preview
