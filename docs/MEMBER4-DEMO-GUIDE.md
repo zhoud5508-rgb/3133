@@ -169,7 +169,7 @@ npm init -y
 npm install express cors jsonwebtoken
 ```
 
-Start each server in its own terminal. The vulnerable demo accepts a synthetic request without a token:
+Start the vulnerable server in one PowerShell window and send the synthetic request from another window. It accepts the request without a token:
 
 ```sh
 node flaw6-vulnerable-server.js
@@ -186,10 +186,11 @@ $env:JWT_SECRET = [Convert]::ToBase64String([byte[]](1..48 | ForEach-Object { Ge
 $env:JWT_ISSUER = "demo-issuer"
 $env:CORS_ALLOWED_ORIGINS = "http://localhost:8080"
 $env:DEMO_TOKEN = node .\mint-demo-token.js
-node .\flaw6-secure-server.js
+$secureServer = Start-Job -ScriptBlock { Set-Location $using:PWD; node .\flaw6-secure-server.js }
+Start-Sleep -Seconds 1
 ```
 
-Set the variables in the same PowerShell session where you start the secure server. In another terminal, make an authorized synthetic request using `$env:DEMO_TOKEN` in the Authorization header. Do not echo the token. The issuer is `demo-issuer`, audience is `healthtech-pharmacy-api`, and scope is `pharmacy:orders`.
+Run this setup in one PowerShell window from the `examples/member4` folder. It starts the server as a background job, so requests can be sent from that same window while the demo token stays in an environment variable. Do not echo the token. The issuer is `demo-issuer`, audience is `healthtech-pharmacy-api`, and scope is `pharmacy:orders`.
 
 Example requests (run after each server is started):
 
@@ -217,7 +218,13 @@ curl.exe -i -X OPTIONS http://127.0.0.1:3007/api/v1/external/pharmacy `
   -H "Access-Control-Request-Headers: authorization,content-type"
 ```
 
-Then show a no-token request returning HTTP 401, and an authorized request returning HTTP 201. Use `Origin: https://untrusted.example` to show that the response does not grant that origin browser access; use the configured origin to show the allowed CORS header. For the authorized request from PowerShell, use `curl.exe` and `$env:DEMO_TOKEN` so the token is read from the environment, not pasted into the command. A command-line client can still send requests regardless of browser CORS policy, which is why the JWT check remains essential.
+Then show a no-token request returning HTTP 401, and an authorized request returning HTTP 201. Use `Origin: https://untrusted.example` to show that the response does not grant that origin browser access; use the configured origin to show the allowed CORS header. A valid token can still authorize a non-browser request from an unapproved origin; CORS only prevents a browser from exposing the response to that origin. This demonstrates why CORS cannot replace authentication and authorization. For the authorized request, `curl.exe` reads the token from `$env:DEMO_TOKEN`, so it is not pasted into the command. Stop the background server and clear demo values when finished:
+
+```powershell
+Stop-Job $secureServer
+Remove-Job $secureServer
+Remove-Item Env:JWT_SECRET, Env:JWT_ISSUER, Env:CORS_ALLOWED_ORIGINS, Env:DEMO_TOKEN
+```
 
 ### English narration
 
