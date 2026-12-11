@@ -17,7 +17,7 @@ Open `index.html` in a modern browser. Keep `assets/`, `examples/`, and `docs/` 
 
 ## Example code notes
 
-The Flaw 5 and Flaw 6 examples are educational patterns, not a complete production backend. The secure API example expects Express, `cors`, `jsonwebtoken`, an application-specific `createPharmacyOrder` function, and environment variables supplied by deployment. CORS is a browser policy and is not a substitute for authentication or authorization.
+The Flaw 5 and Flaw 6 examples are educational patterns, not a complete production backend. The Member 4 localhost demos use Express, `cors`, and `jsonwebtoken`; their secure API returns a synthetic response and demonstrates JWT validation, scope checks, input validation, and an explicit CORS allowlist. CORS is a browser policy and is not a substitute for authentication or authorization.
 
 ## Publish for teammates
 
