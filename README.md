@@ -5,7 +5,7 @@ Semester I 2026/2027 · Group project website and demonstration materials
 ## Contents
 
 - `index.html` — responsive group e-Portfolio.
-- `assets/` — HealthTech architecture diagram and STRIDE matrix reference image. Member 1's video and original Flaw 1 server files are not included pending confirmation that all sample data is synthetic.
+- `assets/` — architecture and STRIDE reference images; Member 1–3 demo links, attack flow diagrams, Member 2 and Member 3 source packages and Member 3 report.
 - `examples/` — illustrative Member 4 vulnerable and secure patterns for Flaw 5 secrets and Flaw 6 API/CORS.
 - `docs/SAST-REPORT.md` — preliminary manual static source review with its scope and limitations.
 - `docs/MEMBER4-VIDEO-SCRIPT.md` — suggested presentation sequence and narration for Member 4 Flaw 5/6 recordings.
@@ -13,7 +13,7 @@ Semester I 2026/2027 · Group project website and demonstration materials
 
 ## Local preview
 
-Download the repository as a ZIP from GitHub and open `index.html` in a modern browser. Keep `assets/`, `examples/`, and `docs/` alongside it so the images, code examples, and report links work.
+Open `index.html` in a modern browser. Keep `assets/`, `examples/`, and `docs/` alongside it so the images, video, downloads, and report links work.
 
 ## Example code notes
 
@@ -21,11 +21,11 @@ The Flaw 5 and Flaw 6 examples are educational patterns, not a complete producti
 
 ## Publish for teammates
 
-This repository is private. Add teammates as repository collaborators if they need access. GitHub Pages may require repository visibility/plan settings; confirm access before publishing. Do not publish real credentials, patient data, or unverified demo media.
+Upload all files and folders to your group's repository. For GitHub Pages, choose **Settings → Pages → Deploy from a branch**, then select the default branch and `/ (root)`. Share the Pages URL once deployment completes. Do not publish real credentials, patient data, or private videos in a public repository.
 
 ## Before submission
 
-Replace member name and matric placeholders, add Member 2–4 video links, insert the group's real repository/report URLs, and run the approved SAST tool against the complete repository. Update the report with the scanner name/version, date, commit, findings, and remediation evidence.
+Replace member name and matric placeholders, add Member 4 video links, insert the group's real repository/report URLs, and run the approved SAST tool against the complete repository. Update the report with the scanner name/version, date, commit, findings, and remediation evidence.
 
 
 
